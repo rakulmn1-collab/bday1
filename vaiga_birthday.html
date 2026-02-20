@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Vaiga 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink-light: #ffe0ec;
+    --pink-mid: #ffb3cc;
+    --pink-deep: #f472a0;
+    --gold: #d4a84b;
+    --gold-light: #f5e6c0;
+    --white: #fff9fb;
+    --text-dark: #6b2a47;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #fff0f6 0%, #fce4ec 40%, #fff8e1 100%);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: var(--text-dark);
+  }
+
+  /* ── Canvas hearts background ── */
+  #heartCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Main wrapper ── */
+  .page {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px 60px;
+  }
+
+  /* ── Golden top ribbon ── */
+  .ribbon {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--pink-deep), var(--gold), transparent);
+    animation: shimmer 3s linear infinite;
+    background-size: 200% 100%;
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* ── Card ── */
+  .card {
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(18px);
+    border: 1.5px solid rgba(212,168,75,0.35);
+    border-radius: 28px;
+    max-width: 680px;
+    width: 100%;
+    padding: 52px 48px 44px;
+    box-shadow: 0 8px 48px rgba(244,114,160,0.18), 0 2px 8px rgba(0,0,0,0.06);
+    text-align: center;
+    animation: cardIn 1.2s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(40px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ── Date badge ── */
+  .date-badge {
+    display: inline-block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold-light);
+    background: var(--gold-light);
+    border-radius: 50px;
+    padding: 5px 18px;
+    margin-bottom: 22px;
+    animation: fadeSlideUp 1s 0.3s both;
+  }
+
+  /* ── Title ── */
+  .title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.4rem, 7vw, 4rem);
+    line-height: 1.15;
+    color: var(--pink-deep);
+    text-shadow: 0 2px 20px rgba(244,114,160,0.25);
+    animation: sparkleIn 1.4s 0.5s both;
+    position: relative;
+  }
+  .title span { color: var(--gold); }
+
+  @keyframes sparkleIn {
+    0%   { opacity: 0; transform: scale(0.8) rotate(-3deg); filter: blur(4px); }
+    60%  { opacity: 1; transform: scale(1.05) rotate(1deg); filter: blur(0); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
+  /* ── Divider ── */
+  .divider {
+    margin: 24px auto;
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    animation: fadeSlideUp 1s 0.8s both;
+  }
+
+  /* ── Heartfelt message ── */
+  .message {
+    font-size: clamp(1rem, 2.5vw, 1.15rem);
+    line-height: 1.85;
+    font-style: italic;
+    color: #7a3355;
+    font-weight: 300;
+    animation: fadeSlideUp 1s 1s both;
+  }
+  .message em {
+    font-style: normal;
+    color: var(--pink-deep);
+    font-weight: 400;
+  }
+
+  /* ── Gift box button ── */
+  .gift-wrap {
+    margin-top: 36px;
+    animation: fadeSlideUp 1s 1.3s both;
+  }
+  .gift-btn {
+    background: linear-gradient(135deg, #ff8fb4, var(--pink-deep));
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 36px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(244,114,160,0.38);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .gift-btn:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 8px 28px rgba(244,114,160,0.5);
+  }
+  .gift-btn:active { transform: scale(0.97); }
+  .gift-icon { font-size: 1.5rem; animation: wobble 2s ease-in-out infinite; }
+  @keyframes wobble {
+    0%,100% { transform: rotate(-6deg); }
+    50%      { transform: rotate(6deg); }
+  }
+
+  /* ── Floating hearts row ── */
+  .hearts-row {
+    margin-top: 28px;
+    font-size: 1.3rem;
+    letter-spacing: 0.4em;
+    animation: fadeSlideUp 1s 1.5s both;
+    opacity: 0.7;
+  }
+
+  /* ── Utility ── */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ════════════════════════════
+     MODAL
+  ════════════════════════════ */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(80,20,40,0.45);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: linear-gradient(160deg, #fff5f8 0%, #fff9e6 100%);
+    border: 1.5px solid rgba(212,168,75,0.4);
+    border-radius: 24px;
+    padding: 48px 40px 40px;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(244,114,160,0.22);
+    animation: modalPop 0.45s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  @keyframes modalPop {
+    from { opacity: 0; transform: scale(0.7) translateY(30px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 20px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--pink-deep);
+    transition: transform 0.2s;
+  }
+  .modal-close:hover { transform: rotate(90deg) scale(1.2); }
+
+  .modal-gift-icon {
+    font-size: 3.5rem;
+    animation: bounce 1s ease-in-out infinite alternate;
+    display: block;
+    margin-bottom: 14px;
+  }
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-10px); }
+  }
+
+  .modal-tag {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .modal-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--pink-deep);
+    margin-bottom: 16px;
+  }
+
+  .modal-msg {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    font-style: italic;
+    color: #7a3355;
+    font-weight: 300;
+  }
+
+  .modal-hearts {
+    margin-top: 20px;
+    font-size: 1.5rem;
+    letter-spacing: 0.5em;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.15); }
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 520px) {
+    .card { padding: 36px 24px 32px; }
+    .modal { padding: 40px 24px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ribbon"></div>
+<canvas id="heartCanvas"></canvas>
+
+<div class="page">
+  <div class="card">
+    <div class="date-badge">✦ February 2026 ✦</div>
+
+    <h1 class="title">Happy Birthday<br><span>Vaiga!</span> 🎂</h1>
+
+    <div class="divider"></div>
+
+    <p class="message">
+      It's been <em>7 months</em> since we started knowing each other and from that day until now
+      you are <em>one of the best persons</em> that I have ever met, and today is your <em>16th birthday</em>.
+      Let this year be the best one in your life and the starting of a new phase — and may I get the
+      luck to wish you first on all of your upcoming birthdays.
+      <br><br>
+      Once again Happy Birthday <em>meraa dear Vaiguss</em> 🌸
+    </p>
+
+    <div class="gift-wrap">
+      <button class="gift-btn" id="giftBtn">
+        <span class="gift-icon">🎁</span> Open Your Gift
+      </button>
+    </div>
+
+    <div class="hearts-row">🌸 💛 🌸 💛 🌸</div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <span class="modal-gift-icon">💝</span>
+    <p class="modal-tag">A little something for you</p>
+    <h2 class="modal-title">Open Me ✨</h2>
+    <p class="modal-msg">
+      "You are my favourite person — the kind that makes ordinary moments feel
+      like something worth remembering. Keep being the wonderful soul you are,
+      and know that the world is a little brighter because of you."
+      <br><br>
+      <em>— With all the warmth in the world 💛</em>
+    </p>
+    <div class="modal-hearts">💗 💗 💗</div>
+  </div>
+</div>
+
+<script>
+  // ── Floating hearts canvas ──
+  (function() {
+    const canvas = document.getElementById('heartCanvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, hearts = [];
+
+    function resize() {
+      W = canvas.width  = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const COLORS = ['#ffb3cc','#f472a0','#d4a84b','#fce4ec','#ff8fb4','#f5e6c0'];
+
+    function Heart(x, y, size, color, speed, drift, opacity) {
+      return { x, y, size, color, speed, drift, opacity, t: Math.random() * Math.PI * 2 };
+    }
+
+    function spawnHearts() {
+      for (let i = 0; i < 30; i++) {
+        hearts.push(Heart(
+          Math.random() * W,
+          Math.random() * H + H,
+          6 + Math.random() * 14,
+          COLORS[Math.floor(Math.random() * COLORS.length)],
+          0.3 + Math.random() * 0.7,
+          0.2 + Math.random() * 0.5,
+          0.15 + Math.random() * 0.35
+        ));
+      }
+    }
+    spawnHearts();
+
+    function drawHeart(x, y, size, color, opacity) {
+      ctx.save();
+      ctx.globalAlpha = opacity;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.bezierCurveTo(x, y - size * 0.3, x - size * 0.5, y - size * 0.8, x - size * 0.5, y - size * 0.5);
+      ctx.bezierCurveTo(x - size * 0.5, y - size * 1.0, x, y - size * 0.9, x, y - size * 0.65);
+      ctx.bezierCurveTo(x, y - size * 0.9, x + size * 0.5, y - size * 1.0, x + size * 0.5, y - size * 0.5);
+      ctx.bezierCurveTo(x + size * 0.5, y - size * 0.8, x, y - size * 0.3, x, y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function tick() {
+      ctx.clearRect(0, 0, W, H);
+      hearts.forEach(h => {
+        h.t += 0.012;
+        h.y -= h.speed;
+        h.x += Math.sin(h.t) * h.drift;
+        if (h.y < -40) {
+          h.y = H + 20;
+          h.x = Math.random() * W;
+        }
+        drawHeart(h.x, h.y, h.size, h.color, h.opacity);
+      });
+      requestAnimationFrame(tick);
+    }
+    tick();
+  })();
+
+  // ── Modal ──
+  const overlay = document.getElementById('modalOverlay');
+  document.getElementById('giftBtn').addEventListener('click', () => {
+    overlay.classList.add('active');
+  });
+  document.getElementById('modalClose').addEventListener('click', () => {
+    overlay.classList.remove('active');
+  });
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) overlay.classList.remove('active');
+  });
+</script>
+</body>
+</html>
